@@ -622,3 +622,13 @@ select,.f input:not([type=checkbox],[type=radio]),.f textarea{width:100%;border:
 .consent .btn{flex:1}
 .wa-float:has(~.consent){display:none}
 @media(min-width:900px){.consent{display:flex;align-items:center;gap:20px;bottom:14px;inset-inline-end:auto;inset-inline-start:18px;width:720px;max-width:none}.consent p{flex:1}.consent .btns{margin:0}.consent .btn{flex:none}}
+
+/* ---------- photos are shown whole ----------
+   A product's photo is the picture the shop posted, uncut: in the lists, on its own page and in the bag (Jafar, 27 Dec 2026).
+   --pic is the shape of its place in the lists: the shape most of this shop's photos have. The home page keeps its own shapes. */
+:root{--pic:1}
+html:not([data-at=home]) .cell-pic .door>img,html:not([data-at=home]) .cell-pic .door>.noimg{aspect-ratio:var(--pic);height:auto;object-fit:contain}
+html:not([data-at=home]) .cell-in img{object-fit:contain}
+#one-img img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.thumbs img,.line-img img,.toast img,.to-bag{object-fit:contain}
+html:not([data-at=home]) .cell-pic,#one-img,.thumbs button{clip-path:none}
